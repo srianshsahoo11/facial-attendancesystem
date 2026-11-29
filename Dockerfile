@@ -20,5 +20,5 @@ COPY . .
 
 EXPOSE 8501
 
-# Run Streamlit (Railway provides PORT env variable)
-CMD streamlit run app_ui.py --server.port=${PORT:-8501} --server.address=0.0.0.0
+# Run Streamlit using shell form so $PORT expands properly
+CMD streamlit run app_ui.py --server.port=$PORT --server.address=0.0.0.0
