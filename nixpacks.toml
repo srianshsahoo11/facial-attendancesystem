@@ -1,0 +1,2 @@
+[phases.setup]
+nixPkgs = ["cmake", "libx11", "libglvnd", "glib"]
