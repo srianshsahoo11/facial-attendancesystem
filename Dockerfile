@@ -17,5 +17,4 @@ COPY . .
 
 EXPOSE 8501
 
-# Use sh -c to ensure the port environment variable expands properly as an integer
-CMD sh -c "streamlit run app_ui.py --server.address=0.0.0.0 --server.port=${PORT:-8501}"
+CMD streamlit run app_ui.py --server.address=0.0.0.0
