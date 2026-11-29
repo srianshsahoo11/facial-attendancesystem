@@ -35,7 +35,6 @@ def log_attendance(name):
   date_str = now.strftime("%Y-%m-%d")
   time_str = now.strftime("%H:%M:%S")
 
-  # Check if already punched in today
   cursor.execute(
       "SELECT * FROM attendance WHERE name = ? AND date = ?", (name, date_str)
   )
@@ -64,15 +63,11 @@ st.write(
     " attendance."
 )
 
-# Navigation sidebar
 menu = ["Mark Attendance", "Admin Dashboard", "Register New Face"]
 choice = st.sidebar.selectbox("Navigation", menu)
 
-# --- SECTION 1: MARK ATTENDANCE ---
 if choice == "Mark Attendance":
   st.subheader("Biometric Kiosk")
-
-  # Load known faces from dataset folder
   KNOWN_FACES_DIR = "dataset"
   os.makedirs(KNOWN_FACES_DIR, exist_ok=True)
 
@@ -86,20 +81,16 @@ if choice == "Mark Attendance":
       encodings = face_recognition.face_encodings(image)
       if encodings:
         known_encodings.append(encodings[0])
-        # Use filename without extension as person's name
         name = os.path.splitext(filename)[0]
         known_names.append(name)
 
-  # Camera input
   camera_image = st.camera_input("Capture your face")
 
   if camera_image is not None:
-    # Convert the file to an OpenCV image
     bytes_data = camera_image.getvalue()
     np_image = np.frombuffer(bytes_data, np.uint8)
     frame = cv2.imdecode(np_image, cv2.IMREAD_COLOR)
 
-    # Find faces in the captured frame
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     face_locations = face_recognition.face_locations(rgb_frame)
     face_encodings = face_recognition.face_encodings(rgb_frame, face_locations)
@@ -139,7 +130,6 @@ if choice == "Mark Attendance":
               " the sidebar."
           )
 
-# --- SECTION 2: ADMIN DASHBOARD ---
 elif choice == "Admin Dashboard":
   st.subheader("📊 Attendance Records")
 
@@ -159,7 +149,6 @@ elif choice == "Admin Dashboard":
   else:
     st.info("No attendance records found yet.")
 
-# --- SECTION 3: REGISTER NEW FACE ---
 elif choice == "Register New Face":
   st.subheader("👤 Register a New User")
 
