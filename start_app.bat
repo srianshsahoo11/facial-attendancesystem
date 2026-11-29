@@ -1,0 +1,6 @@
+@echo off
+echo Starting Office Attendance Backend...
+start cmd /k "python app.py"
+timeout /t 3
+echo Starting Office Attendance Portal...
+start cmd /k "python -m streamlit run home.py"
